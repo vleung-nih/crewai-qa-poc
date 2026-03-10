@@ -1,0 +1,1 @@
+As a data submitter, I want to upload a manifest file and have the system validate it so that I know my metadata is correct before submitting. The system must reject invalid rows with clear error messages and allow me to fix and re-upload.

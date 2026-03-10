@@ -1,0 +1,28 @@
+generate_test_cases_task:
+  description: >
+    Given the following requirement or user story, produce a structured set of
+    test cases. For each test case include: a short title, clear steps,
+    expected result, and type (positive / negative / edge case).
+    If the requirement is a file path (e.g. requirements_samples/sample_requirement.txt),
+    call the read_requirement_file tool with path set to that exact path to load the text.
+    Otherwise use the requirement text below as-is.
+    Requirement: {requirement}
+  expected_output: >
+    A markdown list of test cases. Each test case must have: Title, Steps,
+    Expected Result, and Type (positive/negative/edge). Use bullet points
+    and keep steps and expected results specific and verifiable.
+  agent: qa_analyst
+
+review_test_cases_task:
+  description: >
+    Review the generated test cases (provided in your context). Assess whether
+    they give good coverage of the requirement, and whether steps and expected
+    results are clear. List any gaps (missing scenarios) and give 3–5 concrete
+    improvement suggestions.
+  expected_output: >
+    A short review in markdown with: (1) Coverage assessment, (2) List of gaps
+    or missing scenarios, (3) 3–5 specific improvement suggestions. Be concise
+    and actionable.
+  agent: qa_reviewer
+  context:
+    - generate_test_cases_task
